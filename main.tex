@@ -1,0 +1,705 @@
+\documentclass[12pt]{book}
+
+
+
+\usepackage{amsthm}
+\newtheorem{thm}{Theorem}[chapter]
+\newtheorem{pos}{Postulate}
+\newtheorem{lem}{Lemma}[chapter]
+\newtheorem{coro}{Corollary}[chapter]
+\newtheorem{defin}{Definition}[chapter]
+
+\usepackage[a4paper,left=1.5in,right=1in,bottom=1.5in]{geometry}
+
+\usepackage[version=4]{mhchem}
+
+\usepackage{graphicx}
+
+\usepackage{physics}
+
+\usepackage{amsfonts}
+
+\usepackage{amssymb}
+
+\usepackage{hyperref}
+
+\usepackage{epstopdf}
+
+\usepackage{svg}
+
+\usepackage{lscape}
+
+\usepackage{rotating}
+
+\usepackage{mwe}
+
+\usepackage{subfig}
+
+\usepackage[noabbrev]{cleveref}
+
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+
+\usepackage[%
+style=phys,%
+biblabel=brackets%
+]
+{biblatex}
+
+\addbibresource{references.bib}
+
+
+
+
+\title{\textbf{Electrodynamics}}
+
+\author{H'ng Yee Shean\\}
+
+\date{June, 2025}
+
+
+
+
+\hypersetup
+{
+    colorlinks,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=blue,
+    urlcolor=blue
+}
+\usepackage{setspace}
+
+
+\begin{document}
+    \maketitle
+
+    \tableofcontents
+    
+    \chapter{Electrostatic}
+    \section{Coulomb's law}
+    Suppose we have a point charge $q$ at a fixed position in space. Suppose we place another test point charge $Q$ at distant $\mathfrak{r}$ away from $q$. Coulomb's law states that 
+    \begin{align}
+        \mathbf{F} = \frac{1}{4 \pi \epsilon_0} \frac{qQ}{\mathfrak{r^2}}\boldsymbol{\hat{\mathfrak{r}}},
+    \end{align}
+    where $\epsilon_0$ is constant called the permittivity of free space and $\boldsymbol{\mathfrak{r}}$ is separation vector from location of $q$ given by $\mathbf{r}'$ to location of $Q$ given by $\mathbf{r}$, we write
+    \begin{align}
+        \boldsymbol{\mathfrak{r}} = \mathbf{r} - \mathbf{r}'
+    \end{align}
+    To make it general, consider several point charges $q_1, q_2, ..., q_n$ at distance $\mathfrak{r}_1, \mathfrak{r}_2,...,\mathfrak{r}_n$. The total force on test charge $Q$ follows the superposition principle of force given by
+    \begin{align}
+        \mathbf{F} = &\sum^n_{i=1} \mathbf{F_i}\\
+        = & \frac{Q}{4\pi \epsilon_0}\sum^n_{i=1} \frac{q_i}{\mathfrak{r}_i^2}\boldsymbol{\hat{\mathfrak{r}}}_i
+    \end{align}
+    We define electric field as
+    \begin{align}
+        \mathbf{E} = \frac{1}{4\pi \epsilon_0}\sum^n_{i=1} \frac{q_i}{\mathfrak{r}_i^2}\boldsymbol{\hat{\mathfrak{r}}}_i
+    \end{align}
+    We have 
+    \begin{align}
+        \mathbf{F} = Q\mathbf{E}
+    \end{align}
+    If we consider continuous charge distribution instead of discrete point charge, the summation in electric field will become integral as shown
+    \begin{align}
+        \mathbf{E} = \frac{1}{4\pi\epsilon_0} \int \frac{1}{\mathfrak{r}^2}\hat{\boldsymbol{\mathfrak{r}}} \,dq.
+    \end{align}
+    However, this form of integration is not computable, we need to divide it into three cases, they are line charge, surface charge and volume charge. We define three quantity called charge density of line, surface and volume, given respectively by $\lambda(\mathbf{r'}), \sigma(\mathbf{r}')$ and $\rho(\mathbf{r}')$. Then we have electric field of line, surface and volume charge, as shown
+    \begin{align}
+        \mathbf{E} = \frac{1}{4\pi\epsilon_0} \int \frac{\lambda(\mathbf{r'})}{\mathfrak{r}^2}\hat{\boldsymbol{\mathfrak{r}}} \,dl'. \\
+        \mathbf{E} = \frac{1}{4\pi\epsilon_0} \iint_R \frac{\sigma(\mathbf{r'})}{\mathfrak{r}^2}\hat{\boldsymbol{\mathfrak{r}}} \,da'. \\
+        \mathbf{E} = \frac{1}{4\pi\epsilon_0} \iiint_V \frac{\rho(\mathbf{r'})}{\mathfrak{r}^2}\hat{\boldsymbol{\mathfrak{r}}} \,d\tau'.
+    \end{align}
+
+    \subsection{Line charge examples}
+     \begin{figure}[h!]
+    \centering
+         \includegraphics[width=0.5\textwidth]{Figures/line_charge_1.png}
+         \caption{\label{line_charge_1} 
+         Line charge of $2L$ line} 
+    \end{figure}
+    We first consider a uniform line charge $\lambda$ place on the $x$-axis with length $L$ at negative part of x-axis and length $L$ at positive part of $x$-axis as shown in Figure \ref{line_charge_1}. We only consider the electric field along the $z$-axis for simplicity. We list out the important details first. First, we have the location of electric field is parametrized by
+    \begin{align}
+        \mathbf{r} = (0,0, z).
+    \end{align}
+    Moreover, the location of line charge is parametrized by
+    \begin{align}
+        \mathbf{r}' = (x,0, 0).
+    \end{align}
+    The small change in line component is exactly small change in $x$ given by
+    \begin{align}
+        dl' = dx.
+    \end{align}
+    We can then deduce the following quantity
+    \begin{align}
+        \boldsymbol{\mathfrak{r}} = &\mathbf{r} - \mathbf{r}' = (-x,0, z)
+    \end{align}
+    \begin{align}
+        \mathfrak{r} = |\boldsymbol{\mathfrak{r}}| = \sqrt{x^2+z^2}
+    \end{align}
+    \begin{align}
+        \hat{\boldsymbol{\mathfrak{r}}} = \frac{1}{\sqrt{x^2+z^2}}(-x,0, z)
+    \end{align}
+    Thus, the electric field is given by
+    \begin{align}
+        \mathbf{E} = &\frac{1}{4\pi\epsilon_0} \int \frac{\lambda(\mathbf{r'})}{\mathfrak{r}^2}\hat{\boldsymbol{\mathfrak{r}}} \,dl' \\
+        = & \frac{1}{4\pi\epsilon_0} \int^L_{-L} \frac{\lambda}{x^2+z^2}\frac{1}{\sqrt{x^2+z^2}} (-x,0, z) \,dx \\
+        = & \frac{1}{4\pi\epsilon_0} \frac{2\lambda L}{z\sqrt{z^2 + L^2}} (0,0,1)
+    \end{align}
+
+    \subsection{Circular line charge example}
+    \begin{figure}[h!]
+    \centering
+         \includegraphics[width=0.5\textwidth]{Figures/circularline_charge_1.png}
+         \caption{\label{circularline_charge_1} 
+         Circular line charge of radius $R$} 
+    \end{figure}
+    We consider a uniformly charged circular line of radius $R$ with line charge density of $\lambda$, and we aim to determine the electric field at a point located a distance $z$ along the axis perpendicular to the center of the circular line shown in Figure \ref{circularline_charge_1}. First we list out the necessities as shown.
+    \begin{align}
+        \mathbf{r} = (0,0,z), \quad \mathbf{r}' = (R\cos\theta, R\sin\theta,0) , \quad dl' = R\,d\theta ,
+    \end{align}
+    where $0 \leq \theta \leq 2\pi$. We can then deduce the following quantities.
+    \begin{align}
+        \boldsymbol{\mathfrak{r}} = \mathbf{r} - \mathbf{r}' = (-R\cos\theta, -R\sin\theta,z)
+    \end{align}
+    \begin{align}
+        \mathfrak{r} = |\boldsymbol{\mathfrak{r}}| = \sqrt{R^2+z^2}
+    \end{align}
+    \begin{align}
+        \hat{\boldsymbol{\mathfrak{r}}} = \frac{1}{\sqrt{R^2+z^2}}(-R\cos\theta, -R\sin\theta,z)
+    \end{align}
+    Thus, electric field is given by
+    \begin{align}
+        \mathbf{E} = \frac{1}{4\pi\epsilon_0} \int_0^{2\pi}  \frac{\lambda}{R^2+z^2}\frac{1}{\sqrt{R^2+z^2}}(-R\cos\theta, -R\sin\theta,z) \,R \,d\theta. 
+    \end{align}
+    By symmetry, the $x$- and $y$-components vanish, hence
+    \begin{align}
+    \mathbf{E} = E_z \hat{\mathbf{z}}.
+    \end{align}
+    Thus,
+    \begin{align}
+    E_z 
+    &= \frac{1}{4\pi\epsilon_0} \int_0^{2\pi}  
+    \frac{\lambda z}{(R^2+z^2)^{3/2}}\, R\, d\theta.
+    \end{align}
+
+    \begin{align}
+    \mathbf{E} = \left(0,0,\frac{\lambda z R}{2\epsilon_0 (R^2+z^2)^{3/2}}\right).
+    \end{align}
+    
+    \subsection{Surface charge example}
+
+    \begin{figure}[h!]
+    \centering
+         \includegraphics[width=0.5\textwidth]{Figures/circulardisk_charge_1.png}
+         \caption{\label{circulardisk_charge_1} 
+         Circular disk charge of radius $R$} 
+    \end{figure}
+
+    
+    We consider a uniformly charged flat circular disk of radius $R$ with surface charge density $\sigma$, and we aim to determine the electric field at a point located a distance $z$ along the axis perpendicular to the center of the disk shown in Figure \ref{circulardisk_charge_1}. First we list out the necessities as shown.
+    \begin{align}
+        \mathbf{r} = (0,0,z), \quad \mathbf{r}' = (r\cos\theta, r\sin\theta,0) , \quad da' = r \,dr \,d\theta ,
+    \end{align}
+    where $0\leq r \leq R$ and $0 \leq \theta \leq 2\pi$. We can then deduce the following quantities.
+    \begin{align}
+        \boldsymbol{\mathfrak{r}} = \mathbf{r} - \mathbf{r}' = (-r\cos\theta, -r\sin\theta,z)
+    \end{align}
+    \begin{align}
+        \mathfrak{r} = |\boldsymbol{\mathfrak{r}}| = \sqrt{r^2+z^2}
+    \end{align}
+    \begin{align}
+        \hat{\boldsymbol{\mathfrak{r}}} = \frac{1}{\sqrt{r^2+z^2}}(-r\cos\theta, -r\sin\theta,z)
+    \end{align}
+    Thus, electric field is given by
+    \begin{align}
+        \mathbf{E} = \frac{1}{4\pi\epsilon_0} \int_0^{2\pi} \int_0^R \frac{\sigma}{r^2+z^2}\frac{1}{\sqrt{r^2+z^2}}(-r\cos\theta, -r\sin\theta,z) \,r \,dr \,d\theta. 
+    \end{align}
+    
+    By symmetry, the $x$- and $y$-components vanish, hence
+    \begin{align}
+    \mathbf{E} = E_z \hat{\mathbf{z}}.
+    \end{align}
+    
+    Thus,
+    \begin{align}
+    E_z 
+    &= \frac{\sigma}{4\pi\epsilon_0} \int_0^{2\pi} \int_0^R 
+    \frac{z}{(r^2+z^2)^{3/2}}\, r\, dr\, d\theta.
+    \end{align}
+    
+    Evaluating the $\theta$-integral,
+    \begin{align}
+    E_z 
+    &= \frac{\sigma}{2\epsilon_0} \int_0^R 
+    \frac{z r}{(r^2+z^2)^{3/2}}\, dr.
+    \end{align}
+    
+    \begin{align}
+    \mathbf{E} = \left(0,0,\frac{\sigma}{2\epsilon_0}
+    \left(1 - \frac{z}{\sqrt{z^2 + R^2}}\right)\right).
+    \end{align}
+
+
+
+    \subsection{Spherical surface charge example}
+    \begin{figure}[h!]
+    \centering
+         \includegraphics[width=0.5\textwidth]{Figures/spherical_surface_charge_1.png}
+         \caption{\label{spherical_surface_charge_1} 
+         Spherical surface charge of radius $R$} 
+    \end{figure}
+    We consider a uniformly charged surface of a sphere of radius $R$ with surface charge density $\sigma$, and we aim to determine the electric field at a point located a distance $z$ along the axis perpendicular to the center of the sphere shown in Figure \ref{spherical_surface_charge_1}. First we list out the necessary quantities.
+    
+    \begin{align}
+    \mathbf{r} = (0,0,z), \quad 
+    \mathbf{r}' = (R\sin\theta\cos\phi, R\sin\theta\sin\phi, R\cos\theta),
+    \end{align}
+    \begin{align}
+    da' = R^2 \sin\theta \, d\theta \, d\phi,
+    \end{align}
+    where $0 \leq \theta \leq \pi$ and $0 \leq \phi \leq 2\pi$. We can then deduce the following quantities.
+    \begin{align}
+    \boldsymbol{\mathfrak{r}} = \mathbf{r} - \mathbf{r}' 
+    = (-R\sin\theta\cos\phi, -R\sin\theta\sin\phi, z - R\cos\theta),
+    \end{align}
+    \begin{align}
+    \mathfrak{r} = |\boldsymbol{\mathfrak{r}}| = \sqrt{R^2 + z^2 - 2Rz\cos\theta},
+    \end{align}
+    \begin{align}
+    \hat{\boldsymbol{\mathfrak{r}}} 
+    = \frac{\boldsymbol{\mathfrak{r}}}{\mathfrak{r}}.
+    \end{align}
+    Thus, the electric field is given by
+    \begin{align}
+    \mathbf{E} 
+    =& \frac{1}{4\pi\epsilon_0} \int_0^{2\pi} \int_0^{\pi} 
+    \frac{\sigma}{(R^2 + z^2 - 2Rz\cos\theta)^{3/2}} \\
+    &(-R\sin\theta\cos\phi, -R\sin\theta\sin\phi, z - R\cos\theta)\, R^2 \sin\theta \, d\theta \, d\phi.
+    \end{align}
+    By symmetry, the $x$- and $y$-components vanish, hence
+    \begin{align}
+    \mathbf{E} = E_z \hat{\mathbf{z}}.
+    \end{align}
+    Thus,
+    \begin{align}
+    E_z 
+    =& \frac{\sigma}{4\pi\epsilon_0} \int_0^{2\pi} \int_0^{\pi} 
+    \frac{z - R\cos\theta}{(R^2 + z^2 - 2Rz\cos\theta)^{3/2}} 
+    R^2 \sin\theta \, d\theta \, d\phi.
+    \end{align}
+    Evaluating the $\phi$-integral,
+    \begin{align}
+    E_z 
+    =& \frac{\sigma R^2}{2\epsilon_0} \int_0^{\pi} 
+    \frac{(z - R\cos\theta)\sin\theta}{(R^2 + z^2 - 2Rz\cos\theta)^{3/2}} 
+    \, d\theta.
+    \end{align}
+    Let $u = R^2 + z^2 - 2Rz\cos\theta$, then
+    \begin{align}
+    du = 2Rz \sin\theta \, d\theta, \quad 
+    \sin\theta\, d\theta = \frac{du}{2Rz},
+    \end{align}
+    and
+    \begin{align}
+    z - R\cos\theta = \frac{u + z^2 - R^2}{2z}.
+    \end{align}
+    Substituting,
+    \begin{align}
+    E_z 
+    =& \frac{\sigma R}{8\epsilon_0 z^2} \int 
+    \frac{u + z^2 - R^2}{u^{3/2}} \, du.
+    \end{align}
+    Evaluating,
+    \begin{align}
+    E_z 
+    =& \frac{\sigma R}{4\epsilon_0 z^2} 
+    \left[ \sqrt{u} - \frac{z^2 - R^2}{\sqrt{u}} \right] \Bigg|_{\theta=0}^{\theta=\pi}.
+    \end{align}
+    At the limits,
+    \begin{align}
+    u(0) = (z - R)^2, \quad u(\pi) = (z + R)^2.
+    \end{align}
+    Hence,
+    \begin{align}
+    E_z 
+    =& \frac{\sigma R}{4\epsilon_0 z^2} 
+    \left[
+    \left( |z+R| - \frac{z^2 - R^2}{|z+R|} \right)
+    -
+    \left( |z-R| - \frac{z^2 - R^2}{|z-R|} \right)
+    \right].
+    \end{align}
+    The result now depends on the sign of $z - R$.
+    
+    \paragraph{Case 1: $z > R$}
+    \begin{align}
+    |z+R| = z+R, \quad |z-R| = z-R.
+    \end{align}
+    Thus,
+    \begin{align}
+    E_z = \frac{\sigma R^2}{\epsilon_0 z^2},
+    \end{align}
+    and
+    \begin{align}
+    \mathbf{E} = \frac{\sigma R^2}{\epsilon_0 z^2} \hat{\mathbf{z}}
+    = \frac{1}{4\pi\epsilon_0} \frac{Q}{z^2} \hat{\mathbf{z}},
+    \end{align}
+    where $Q = 4\pi R^2 \sigma$.
+
+    \paragraph{Case 2: $z < R$}
+    \begin{align}
+    |z+R| = z+R, \quad |z-R| = -(z-R).
+    \end{align}
+    Substituting, all terms cancel exactly, yielding
+    \begin{align}
+    E_z = 0.
+    \end{align}
+    Thus,
+    \begin{align}
+    \mathbf{E} = 0.
+    \end{align}
+
+    \subsection{Spherical volume charge example}
+
+    \begin{figure}[h!]
+    \centering
+         \includegraphics[width=0.5\textwidth]{Figures/spherical_volume_charge_1.png}
+         \caption{\label{spherical_volume_charge_1} 
+         Spherical volume charge of radius $R$} 
+    \end{figure}
+    
+    We consider a uniformly charged solid sphere of radius $R$ with volume charge density $\rho$, and we aim to determine the electric field at a point located a distance $z$ along the axis perpendicular to the center of the sphere shown in Figure \ref{spherical_volume_charge_1}. To simplify the computation, we model the solid sphere as a collection of infinitesimally thin spherical shells of radius $r$ and thickness $dr$. For each shell, we have
+    \begin{align}
+    dq = \rho \, dV = \rho \cdot (4\pi r^2 \, dr).
+    \end{align}
+    
+    From the result of the spherical surface charge, the electric field due to a spherical shell of radius $r$ is
+    \begin{align}
+    d\mathbf{E} =
+    \begin{cases}
+    \displaystyle \frac{1}{4\pi\epsilon_0} \frac{dq}{z^2} \hat{\mathbf{z}}, & z > r, \\
+    0, & z < r.
+    \end{cases}
+    \end{align}
+    We now consider two cases.
+    
+    \paragraph{Case 1: $z > R$ (outside the sphere)}
+    
+    In this case, all shells satisfy $z > r$, hence all contribute, given by
+    \begin{align}
+    \mathbf{E} 
+    &= \frac{1}{4\pi\epsilon_0} \frac{1}{z^2} \int dq \, \hat{\mathbf{z}} \\
+    &= \frac{1}{4\pi\epsilon_0} \frac{1}{z^2} \int_0^R \rho (4\pi r^2) dr \, \hat{\mathbf{z}}.
+    \end{align}
+    Evaluating,
+    \begin{align}
+    \mathbf{E} 
+    &= \frac{\rho}{\epsilon_0 z^2} \int_0^R r^2 \, dr \, \hat{\mathbf{z}} \\
+    &= \frac{\rho}{\epsilon_0 z^2} \left( \frac{R^3}{3} \right) \hat{\mathbf{z}}.
+    \end{align}
+    Thus,
+    \begin{align}
+    \mathbf{E} = \frac{\rho R^3}{3\epsilon_0 z^2} \hat{\mathbf{z}}, \quad (z > R).
+    \end{align}
+    Since the total charge is $q = \frac{4}{3}\pi R^3 \rho$, we may write
+    \begin{align}
+    \mathbf{E} = \frac{1}{4\pi\epsilon_0} \frac{q}{z^2} \hat{\mathbf{z}}.
+    \end{align}
+    
+    \paragraph{Case 2: $z < R$ (inside the sphere)}
+    Only shells with $r < z$ contribute. Thus,
+    \begin{align}
+    \mathbf{E} 
+    &= \frac{1}{4\pi\epsilon_0} \frac{1}{z^2} \int_0^z dq \, \hat{\mathbf{z}} \\
+    &= \frac{1}{4\pi\epsilon_0} \frac{1}{z^2} \int_0^z \rho (4\pi r^2) dr \, \hat{\mathbf{z}}.
+    \end{align}
+    Evaluating,
+    \begin{align}
+    \mathbf{E} 
+    &= \frac{\rho}{\epsilon_0 z^2} \int_0^z r^2 \, dr \, \hat{\mathbf{z}} \\
+    &= \frac{\rho}{\epsilon_0 z^2} \left( \frac{z^3}{3} \right) \hat{\mathbf{z}}.
+    \end{align}
+    Thus,
+    \begin{align}
+    \mathbf{E} = \frac{\rho z}{3\epsilon_0} \hat{\mathbf{z}}, \quad (z < R).
+    \end{align}
+    
+    \section{Gauss law}
+    We are actually done with the electrostatic, since we can find out electric field by using charge density. However, there are a tool that can simplify the calculation of electric field by a lot, which is Gauss law, where it can be derived. We are not going to derive it here, we state it instead. Gauss law states that the flux of electric field through a surface that enclosed them is given by
+    \begin{align}
+        \oiint_S \mathbf{E} \cdot d\mathbf{a} = \frac{1}{\epsilon_0}Q_{\text{enc}}
+    \end{align}
+    where $Q_{\text{enc}}$ is total charge enclosed within the surface. This is integral form of Gauss law. There is equivalent differential form of Gauss law, and we can derive them. Using divergence theorem, we have
+    \begin{align}
+        \oiint_S \mathbf{E} \cdot d\mathbf{a} = \iiint_V (\boldsymbol{\nabla}\cdot \mathbf{E}) d\tau.
+    \end{align}
+    Moreover, we can rewrite the enclosed charge $Q_{\text{enc}}$ in term of charge density $\rho$, given by
+    \begin{align}
+        Q_{\text{enc}} = \iiint_V \rho \, d\tau.
+    \end{align}
+    Thus, we have
+    \begin{align}
+        \iiint_V \boldsymbol{\nabla}\cdot \mathbf{E} \, d\tau= \iiint_V \frac{\rho}{\epsilon_0} \, d\tau
+    \end{align}
+    for all volume. Thus, we have the differential form of Gauss law given by
+    \begin{align}
+        \boldsymbol{\nabla} \cdot \mathbf{E} = \frac{\rho}{\epsilon_0}
+    \end{align}
+
+    \subsection{Electric field of spherical volume charge using Gauss law}
+    We consider again a uniformly charged solid sphere of radius $R$ with volume charge density $\rho$, and we aim to determine the electric field at outside of the sphere shown in Figure \ref{spherical_volume_charge_1}. We can imagine a sphere with radius $r> R$ such that it surround the charged sphere completely. According to Gauss law, we have
+    \begin{align}
+        \oiint_S \mathbf{E} \cdot d\mathbf{a} = \frac{1}{\epsilon_0}q,
+    \end{align}
+    where $S$ is the sphere with radius $r>R$. By using spherical coordinate, $\mathbf{E}$ and $d\mathbf{a}$ are of the same direction, thus we have
+    \begin{align}
+        \oiint_R E \, da = \frac{1}{\epsilon_0}q,
+    \end{align}
+    where $da$ is spherical coordinate components. By symmetry, the electric field is the same for fixed radius, we can pull out the $E$ from the integral as 
+    \begin{align}
+        E\iint_R \, da =& \frac{1}{\epsilon_0}q\\
+        4\pi r^2E = & \frac{1}{\epsilon_0}q
+    \end{align}
+    Thus, we have electric field given by
+    \begin{align}
+        E =  \frac{1}{4\epsilon_0\pi }\frac{q}{r^2}
+    \end{align}
+    or
+    \begin{align}
+        \mathbf{E} =  \frac{1}{4\epsilon_0\pi }\frac{q}{r^2} \hat{\mathbf{r}}.
+    \end{align}
+
+    \section{Electric field does not have curl}
+    It must be intuitive that the curl of any electric field must be zero. We can prove that by computing the path integral of electric field as shown
+    \begin{align}
+        \int^\mathbf{b}_\mathbf{a} \mathbf{E}\cdot d\mathbf{l}.
+    \end{align}
+    We can solve it when we knew already the curve that we are going to do integral on by using parametrization of $t$. However, we need it to be general. So we work on spherical coordinates as
+    \begin{align}
+        d\mathbf{l} = dr \, \hat{\mathbf{r}} + r \, d\theta \, \hat{\boldsymbol{\theta}} + r\sin\theta \, d\phi \, \hat{\boldsymbol{\phi}}.
+    \end{align}
+    Let's consider a point charge at the origin, then we have
+    \begin{align}
+        \mathbf{E}\cdot d\mathbf{l} = \frac{1}{4\pi\epsilon_0}\frac{q}{r^2}dr.
+    \end{align}
+    Thus, we have
+    \begin{align}
+        \int^\mathbf{b}_\mathbf{a} \mathbf{E}\cdot d\mathbf{l} = & \int^{r_b}_{r_a} \frac{1}{4\pi\epsilon_0}\frac{q}{r^2}dr\\
+        =& \frac{1}{4\pi\epsilon_0} \left(\frac{q}{r_a} - \frac{q}{r_b}\right)\\
+    \end{align}
+    Thus, the integral along closed path is zero as shown
+    \begin{align}
+        \oint \mathbf{E}\cdot d\mathbf{l} = 0
+    \end{align}
+    From Stoke's theorem, we have
+    \begin{align}
+        \boldsymbol{\nabla} \cdot \mathbf{E} = 0
+    \end{align}
+    According to superposition rule, in general, electric field has curl of zero. 
+
+    \section{Electric potential}
+    As mentioned that electrostatics has already completed. However, we introduce another tools that allow us to convert difficult vector problem into scalar problem. Knowing that the path integral taken on the electric field is path independent, allowing us to define the following quantity, known as electric potential
+    \begin{align}
+        V(\mathbf{r}) = -\int^\mathbf{r}_\mathcal{O} \mathbf{E} \cdot d\mathbf{l}
+    \end{align}
+    Thus, we can say the potential difference between two point is 
+    \begin{align}
+        V(\mathbf{b}) - V(\mathbf{a}) = -\int^{\mathbf{b}}_{\mathbf{a}} \mathbf{E} \cdot d\mathbf{l}
+    \end{align}
+    We can work out the differential form of the definition of electric potential, we use fundamental theorem for gradients, we have
+    \begin{align}
+        V(\mathbf{b}) - V(\mathbf{a}) = \int^{\mathbf{b}}_{\mathbf{a}} \boldsymbol{\nabla}V \, d\mathbf{l}
+    \end{align}
+    We have
+    \begin{align}
+        \mathbf{E} = -\boldsymbol{\nabla}V
+    \end{align}
+
+    \subsection{Electric potential of uniformly charged spherical shell}
+    Suppose we have a uniformly charged spherical shell with total charge $q$ and radius $R$ as shown in Figure \ref{spherical_surface_charge_1}. We are interested on the electric potential outside and inside of sphere, basically all space. We set the reference point of potential $\mathcal{O}$ at infinity, we have
+    \begin{align}
+        V(\mathbf{r}) = -\int^\mathbf{r}_\mathcal{O} \mathbf{E} \cdot d\mathbf{l}
+    \end{align}
+    But we already established that
+    \begin{align}
+        \mathbf{E} = \frac{1}{4\pi\epsilon_0} \frac{q}{r^2} \hat{\mathbf{r}}
+    \end{align}
+    and 
+    \begin{align}
+        d\mathbf{l} = dr \, \hat{\mathbf{r}} + r \, d\theta \, \hat{\boldsymbol{\theta}} + r\sin\theta \, d\phi \, \hat{\boldsymbol{\phi}}.
+    \end{align}
+    For potential outside of spherical shell, $r > R$, we have
+    \begin{align}
+        V(r) = &-\frac{1}{4\pi\epsilon_0}\int^r_\infty \frac{q}{r'^2} \, dr' \\
+        & =\frac{1}{4\pi\epsilon_0} \frac{q}{r}.
+    \end{align}
+    For potential inside of spherical shell, $r<R$, we have
+    \begin{align}
+        V(r) = &-\frac{1}{4\pi\epsilon_0}\int^R_\infty \frac{q}{r'^2} \, dr' - \int^r_R 0 \,dr' \\
+        & =\frac{1}{4\pi\epsilon_0} \frac{q}{R}.
+    \end{align}
+
+    \section{Poisson's equation and Laplace's equation}
+    We know that Guass' law states that 
+    \begin{align}
+        \boldsymbol{\nabla} \cdot \mathbf{E} = \frac{\rho}{\epsilon_0},
+    \end{align}
+    and knowing that $\mathbf{E} = -\boldsymbol{\nabla}V$, combining them, we have
+    \begin{align}
+        \nabla^2V = -\frac{\rho}{\epsilon},
+    \end{align}
+    which became a pure scalar partial differential equation for potential. This is known as Poisson's equation. For system with no charge, $\rho = 0$, the Poisson's equation reduce to Laplace's equation given by
+    \begin{align}
+        \nabla^2V  = 0.
+    \end{align}
+    These equation are important for solving some complicated charge distribution. Even if it is unsolvable, numerical analysis can be done on these partial differential equation. We will look into this in details later after conductor is being introduced.
+
+    \subsection{Solution of Poisson's equation for specific case}
+    We can compute the electric potential of a point charge by setting the reference point $\mathcal{O}$ at infinity. Thus, the results of this chapter only applicable for the case where reference point at infinity would not cause problem. We have the potential of point charge as
+    \begin{align}
+        V(\mathbf{r}) = \frac{1}{4 \pi \epsilon_0} \frac{q}{\mathfrak{r}}
+    \end{align}
+    For the continuous distribution of charge, we can sum them up to form the integral as 
+    \begin{align}
+        V(\mathbf{r}) = \frac{1}{4 \pi \epsilon_0} \int \frac{1}{\mathfrak{r}} \, dq
+    \end{align}
+    or
+    \begin{align}
+        V(\mathbf{r}) = \frac{1}{4 \pi \epsilon_0} \iiint_V \frac{\rho(\mathbf{r'})}{\mathfrak{r}} \, d\tau'
+    \end{align}
+    This is the solution to Poisson's equation when reference point is at infinity.
+
+    \subsection{Discontinuity of electric field at surface charge by an amount}
+    \begin{figure}[h!]
+    \centering
+         \includegraphics[width=0.5\textwidth]{Figures/gaussian_pillbox_1.png}
+         \caption{\label{gaussian_pillbox_1} 
+         Gaussian pillbox on arbitrary surface charge} 
+    \end{figure}
+    In this subsection, we are going to look at the discontinuity of electric field at surface charge, which will be important for boundary condition of solving Poisson's equation. Suppose we have an arbitrary surface charge in space. Suppose we have a wafer-thin Gaussian cylinder as shown in Figure \ref{gaussian_pillbox_1}. The upper and lower Gaussian surface are equidistant to the arbitrary surface. Using Gauss law, we have
+    \begin{align}
+        \oiint_S \mathbf{E} \cdot d\mathbf{a} = &\frac{1}{\epsilon_0}Q_{\text{enc}}\\
+         =  & \frac{1}{\epsilon_0} \sigma A,
+    \end{align}
+    where $A$ is area of the cross section between pillbox and arbitrary surface as shown in Figure \ref{gaussian_pillbox_1}. We assume the area of pill box are very small where the curvature of charged surface can be ignored. Now, we take the limit of the thickness of the pillbox going to zero while maintaining equidistant, we have
+    \begin{align}
+        E^\perp_{\text{above}}A - E^\perp_{\text{below}}A = \frac{1}{\epsilon_0} \sigma A
+    \end{align} 
+    or
+    \begin{align}
+        E^\perp_{\text{above}} - E^\perp_{\text{below}} = \frac{1}{\epsilon_0} \sigma ,
+    \end{align} 
+    where $E^\perp_{\text{above}}$ denotes the component of $\mathbf{E}$ that is perpendicular to the surface directly above and $E^\perp_{\text{above}}$ denotes vice versa. But we only see the perpendicular part of electric field, we also need to analyze the tangential part of electric field. In contrast to perpendicular component where we use Gauss law, we will use one of the properties of electric field given by
+    \begin{align}
+        \oint \mathbf{E} \cdot d\mathbf{l} = 0.
+    \end{align}
+    Imagine we draw a small rectangular loop with dimension of $l \times 2\epsilon$ on the arbitrary surface charge that is $\epsilon$-equidistant similar to the pillbox. Since the closed path integral only cares about the tangential electric field, we have
+    \begin{align}
+        E^{||}_{\text{above}}l -  E^{||}_{\text{below}}l = 0
+    \end{align}
+    or
+    \begin{align}
+        E^{||}_{\text{above}}  = E^{||}_{\text{below}},
+    \end{align}
+    which implies that tangential components of electric field to the surface charge must be continuous. Thus, we can now conclude that the electric field on the top and bottom of surface charge must obey the following discontinuity relationship
+    \begin{align}
+        \mathbf{E}_{\text{above}} - \mathbf{E}_{\text{below}} = \frac{\sigma}{\epsilon_0} \hat{\mathbf{n}},
+    \end{align}
+    where $\hat{\mathbf{n}}$ is the perpendicular direction of surface charge pointing towards above. It can be easily compute that the potential is continuous across the surface given by
+    \begin{align}
+        V_{\text{above}} = V_{\text{below}}
+    \end{align}
+    Using the discontinuity relationship, we have
+    \begin{align}
+        \boldsymbol{\nabla}V_{\text{above}} - \boldsymbol{\nabla}V_{\text{below}} = -\frac{\sigma}{\epsilon_0} \hat{\mathbf{n}},
+    \end{align}
+    Taking dot product of $\hat{\mathbf{n}}$ both side, we have the equation in terms of directional derivative as shown
+    \begin{align}
+        \boldsymbol{\nabla}_{\hat{\mathbf{n}}}V_{\text{above}} - \boldsymbol{\nabla}_{\hat{\mathbf{n}}}V_{\text{below}} = -\frac{\sigma}{\epsilon_0}.
+    \end{align}
+
+    \section{Work and Energy of electrostatic}
+    We can define the work to take to move a test point charge $Q$ from point $\mathbf{a}$ to $\mathbf{b}$ as 
+    \begin{align}
+        W = \int^\mathbf{b}_\mathbf{a} \mathbf{F} \cdot d\mathbf{l}
+    \end{align}
+    But the force on test point charge at the path is given by $-Q\mathbf{E}$. Thus, the force we have to exert to this force must be exactly opposite in direction as shown
+    \begin{align}
+        \mathbf{F} = -Q\mathbf{E}.
+    \end{align}
+    Thus, we can write the work as
+    \begin{align}
+        W = & -\int^\mathbf{b}_\mathbf{a} \mathbf{E} \cdot d\mathbf{l}\\
+        = & Q(V(\mathbf{b}) - V(\mathbf{a}))
+    \end{align}
+    If the potential at infinity vanishes, where we bring the test charge to point $\mathbf{r}$, we can further simplify the work as
+    \begin{align}
+        W = & Q(V(\mathbf{\mathbf{r}}) - V(\mathbf{\infty})) \\
+        = & QV(\mathbf{\mathbf{r}}) 
+    \end{align}
+    So this is generally the work of a test point charge in an arbitrary potential that vanishes at infinity.
+
+    \subsection{Energy of collection of point charges}
+    Suppose we want to bring $n$ charges with charge of $q_1,...,q_n$ closer to each other from infinity, the work must be done is given by the following
+    \begin{align}
+        W = \frac{1}{2}\sum^n_{i=1}q_i V(\mathbf{r}_i)
+    \end{align}
+    where
+    \begin{align}
+        V(\mathbf{r}_i) = \sum^n_{j\neq i} \frac{1}{4\pi\epsilon_0} \frac{q_j}{\mathfrak{r_{ij}}}.
+    \end{align}
+    We call this the energy of collection of point charge.
+
+    \subsection{Energy of continuous charge}
+    We can extend to energy of continuous charge using the energy of collection of point charges given by
+    \begin{align}
+        W = \frac{1}{2} \iiint_V \rho V d\tau
+    \end{align}
+    Using Gauss's law, we have
+    \begin{align}
+        W = \frac{\epsilon_0}{2} \iiint_V \boldsymbol{\nabla} \cdot \mathbf{E} \, V d\tau
+    \end{align}
+    Integration by part will result in
+    \begin{align}
+        W = \frac{\epsilon_0}{2}\left(-\iiint_V \mathbf{E} \cdot \boldsymbol{\nabla} V d\tau +\oiint_S V\mathbf{E} \cdot d\mathbf{a} \right)
+    \end{align}
+    But $\boldsymbol{\nabla}V = -\mathbf{E}$, we have
+    \begin{align}
+        W = \frac{\epsilon_0}{2}\left(\iiint_V E^2 d\tau +\oiint_S V\mathbf{E} \cdot d\mathbf{a} \right)
+    \end{align}
+    But the original work definition does not care the region you integrate, as long as it covers the volume. Furthermore, increasing space to be integrate will increase $\iiint_V E^2 d\tau$, but the work will not change, means that $\oiint_S V\mathbf{E} \cdot d\mathbf{a}$ will decrease the same amount to compensate the increase in volume integral. Knowing this, we can integrate all region instead, then the surface integral vanishes, we left with
+    \begin{align}
+        W = \frac{\epsilon_0}{2}\iiint_\text{all space} E^2 d\tau
+    \end{align}
+
+
+    \section{Axioms or properties of conductors}
+    In this section, we are going to look at the basics properties that constitute a perfect conductor. We said that a charge distribution is a perfect conductor if it satisfy the following statements, given by
+    \begin{itemize}
+        \item Inside of the conductor, $\mathbf{E} = 0$.
+        \item Inside of the conductor, $\rho = 0$.
+        \item If conductor has net charge $q$, the charge $q$ will be on the surface of conductor.
+        \item The potential $V$ of the region of the conductor remain constant.
+        \item The electric field $\mathbf{E}$ must be perpendicular to the surface of conductor just outside of conductor.
+    \end{itemize}
+    \subsection{Electrostatic pressure on conductor}
+    Using the axiom of perfect conductor, we can deduce that the electric field just outside of conductor must be 
+    \begin{align}
+        \mathbf{E}_{\text{above}} = \frac{\sigma}{\epsilon_0} \hat{\mathbf{n}}
+    \end{align}
+    where $\sigma$ is surface charge of conductor. If conductor is electrically neutral, then $\mathbf{E} = 0$. We can prove, but I will not listing details that electrostatic force per area acting on the surface is given by the average between electric field inside and outside of surface charge given by
+    \begin{align}
+        \mathbf{f} = &\frac{1}{2}\sigma(\mathbf{E}_{\text{above}} + \mathbf{E}_{\text{below}})\\
+        = & \frac{1}{2} \sigma (\frac{\sigma}{\epsilon_0} \hat{\mathbf{n}} + 0)\\
+        = & \frac{1}{2\epsilon_0} \sigma^2 \hat{\mathbf{n}}.
+    \end{align}
+    This is known as electrostatic pressure on the surface of conductor.
+
+
+    
+    \printbibliography[heading=bibintoc, title={Bibliography}]
+
+
+    
+    
+\end{document}
